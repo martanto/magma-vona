@@ -1,0 +1,62 @@
+[build-system]
+requires = ["flit_core>=3.4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name =  "magma-vona"
+version = "0.0.1"
+authors = [
+    {name = "Martanto", email = "martanto@live.com"},
+    {name = "Devy Kamil Syahbana", email = "devy.syahbana@gmail.com"},
+    {name = "Syarif Abdul Manaf", email = "riefmof@gmail.com"},
+]
+description = "MAGMA VONA (Volcano Observatory Notice for Aviation)"
+readme = "README.md"
+license = {file = "LICENSE"}
+keywords = ["magma", "indonesia", "VONA", "volcano", "aviation", "eurption"]
+requires-python = ">=3.11"
+dependencies = [
+    "openpyxl>=3.1.5",
+    "pandas>=2.2.2",
+    "numpy>=2.2.5",
+    "matplotlib>=3.9.0",
+    "magma-database>=1.6.0",
+    "magma-auth>=1",
+]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "openpyxl",
+    "pandas",
+    "numpy",
+    "matplotlib",
+    "magma-database",
+    "magma-auth",
+    "black[d]",
+    "isort",
+]
+
+[tool.black]
+line-length = 88
+target-version = ['py311','py312']
+include = '\.pyi?$'
+
+
+[tool.isort]
+profile = "black"
+import_heading_stdlib = "Standard library imports"
+import_heading_thirdparty = "Third party imports"
+import_heading_firstparty = "Project imports"
+known_first_party = [
+	"magma_vona",
+]
+
+[project.urls]
+Homepage = "https://github.com/martanto/magma-vona"
+Issues = "https://github.com/martanto/magma-vona/issues"
